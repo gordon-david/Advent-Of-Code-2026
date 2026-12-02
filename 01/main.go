@@ -6,6 +6,7 @@ import (
 
 func main() {
 	part_1()
+	part_2()
 }
 
 func part_1() {
@@ -35,4 +36,32 @@ func part_1() {
 	}
 
 	fmt.Printf("Highest: %v\nMultiplicative Result: %d\n", highest, highest[0]*highest[1]*highest[2])
+}
+
+func part_2() {
+	num_counts := make(map[int]int)
+	count_nums := make(map[int][]int)
+	var lowest []int
+	current_lowest := 1
+
+	// Collect counts for all numbers
+	for _, i := range part_1_input_list {
+		num_counts[i]++
+	}
+
+	// Collect number to counts
+	for key, value := range num_counts {
+		count_nums[value] = append(count_nums[value], key)
+	}
+
+	for {
+		if len(lowest) >= 3 {
+			break
+		}
+		lowest = append(lowest, count_nums[current_lowest]...)
+
+		current_lowest++
+	}
+
+	fmt.Printf("Lowest: %v\nMultiplicative Result: %d\n", lowest, lowest[0]*lowest[1]*lowest[2])
 }
